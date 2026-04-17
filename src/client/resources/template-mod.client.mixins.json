@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "cn.ragingbull.beezstd.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ClientLoginNetworkHandlerAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

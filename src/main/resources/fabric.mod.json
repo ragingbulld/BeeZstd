@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "beezstd",
+	"version": "${version}",
+	"name": "BeeZstd",
+	"description": "Streaming Zstd compression for Fabric 1.21.1 without an extra listener port.",
+	"authors": [
+		"ragingbull"
+	],
+	"license": "MIT",
+	"icon": "assets/beezstd/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"cn.ragingbull.beezstd.client.BeeZstdClient"
+		]
+	},
+	"mixins": [
+		"template-mod.mixins.json",
+		{
+			"config": "template-mod.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.10",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
