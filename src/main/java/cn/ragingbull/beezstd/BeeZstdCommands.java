@@ -30,9 +30,11 @@ public final class BeeZstdCommands {
 			.then(Commands.literal("status")
 				.executes(context -> beezstd$showStatus(context.getSource())))
 			.then(Commands.literal("setlevel")
+				.requires(source -> source.hasPermission(2))
 				.then(Commands.argument("level", IntegerArgumentType.integer())
 					.executes(context -> beezstd$setLevel(context.getSource(), IntegerArgumentType.getInteger(context, "level")))))
 			.then(Commands.literal("setflush")
+				.requires(source -> source.hasPermission(2))
 				.then(Commands.argument("millis", IntegerArgumentType.integer())
 					.executes(context -> beezstd$setFlush(context.getSource(), IntegerArgumentType.getInteger(context, "millis"))))));
 	}

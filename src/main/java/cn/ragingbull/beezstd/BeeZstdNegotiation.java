@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.PacketSendListener;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.login.ClientboundLoginCompressionPacket;
 import net.minecraft.resources.ResourceLocation;
 import cn.ragingbull.beezstd.mixin.ServerLoginPacketListenerImplAccessor;
@@ -56,6 +57,9 @@ public final class BeeZstdNegotiation {
 			BeeZstdState.clearServer(connection);
 			BeeZstdState.clearCompressionLevel(connection);
 			BeeZstdState.clearFlushIntervalMillis(connection);
+			if (BeeZstdConfig.isForceClientMod()) {
+				handler.disconnect(Component.literal("该服务器要求安装 BeeZstd 客户端模组。"));
+			}
 			return;
 		}
 
@@ -65,6 +69,9 @@ public final class BeeZstdNegotiation {
 			BeeZstdState.clearServer(connection);
 			BeeZstdState.clearCompressionLevel(connection);
 			BeeZstdState.clearFlushIntervalMillis(connection);
+			if (BeeZstdConfig.isForceClientMod()) {
+				handler.disconnect(Component.literal("该服务器要求安装 BeeZstd 客户端模组。"));
+			}
 			return;
 		}
 

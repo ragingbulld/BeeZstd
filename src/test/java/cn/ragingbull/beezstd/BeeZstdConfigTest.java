@@ -18,12 +18,13 @@ class BeeZstdConfigTest {
 	@Test
 	void initReadsValidCompressionLevelAndFlushIntervalFromProperties() throws IOException {
 		Path configDir = Files.createDirectories(tempDir.resolve("config"));
-		Files.writeString(configDir.resolve("beezstd.properties"), "compressionLevel=7\nflushIntervalMillis=9\n");
+		Files.writeString(configDir.resolve("beezstd.properties"), "compressionLevel=7\nflushIntervalMillis=9\nforceClientMod=true\n");
 
 		BeeZstdConfig.init(configDir);
 
 		assertEquals(7, BeeZstdConfig.getCompressionLevel());
 		assertEquals(9, BeeZstdConfig.getFlushIntervalMillis());
+		assertTrue(BeeZstdConfig.isForceClientMod());
 	}
 
 	@Test
@@ -34,6 +35,7 @@ class BeeZstdConfigTest {
 
 		assertEquals(BeeZstdState.DEFAULT_COMPRESSION_LEVEL, BeeZstdConfig.getCompressionLevel());
 		assertEquals(BeeZstdState.DEFAULT_FLUSH_INTERVAL_MILLIS, BeeZstdConfig.getFlushIntervalMillis());
+		assertFalse(BeeZstdConfig.isForceClientMod());
 		assertTrue(Files.exists(missingConfigDir.resolve("beezstd.properties")));
 
 		Path invalidConfigDir = Files.createDirectories(tempDir.resolve("invalid-config"));
@@ -43,8 +45,10 @@ class BeeZstdConfigTest {
 
 		assertEquals(BeeZstdState.DEFAULT_COMPRESSION_LEVEL, BeeZstdConfig.getCompressionLevel());
 		assertEquals(BeeZstdState.DEFAULT_FLUSH_INTERVAL_MILLIS, BeeZstdConfig.getFlushIntervalMillis());
+		assertFalse(BeeZstdConfig.isForceClientMod());
 		assertTrue(Files.readString(invalidConfigDir.resolve("beezstd.properties")).contains("compressionLevel=9"));
 		assertTrue(Files.readString(invalidConfigDir.resolve("beezstd.properties")).contains("flushIntervalMillis=3"));
+		assertTrue(Files.readString(invalidConfigDir.resolve("beezstd.properties")).contains("forceClientMod=false"));
 	}
 
 	@Test
@@ -59,7 +63,18 @@ class BeeZstdConfigTest {
 		assertEquals("""
 			compressionLevel=11
 			flushIntervalMillis=0
+			forceClientMod=false
 			""".trim(), Files.readString(configDir.resolve("beezstd.properties")).trim());
+	}
+
+	@Test
+	void saveWritesForceClientModToPropertiesFile() throws IOException {
+		Path configDir = Files.createDirectories(tempDir.resolve("force-client-config"));
+		Files.writeString(configDir.resolve("beezstd.properties"), "forceClientMod=true\n");
+
+		BeeZstdConfig.init(configDir);
+		assertTrue(BeeZstdConfig.isForceClientMod());
+		assertTrue(Files.readString(configDir.resolve("beezstd.properties")).contains("forceClientMod=true"));
 	}
 
 	@Test
